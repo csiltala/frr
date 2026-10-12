@@ -350,7 +350,7 @@ static int gm_config_write(struct vty *vty, int writes,
 	}
 
 	/* IF ip igmp last-member_query-count */
-	if (pim_ifp->gm_last_member_query_count != 0) {
+	if (pim_ifp->gm_last_member_query_count != GM_DEFAULT_ROBUSTNESS_VARIABLE) {
 		vty_out(vty, " ip igmp last-member-query-count %d\n",
 			pim_ifp->gm_last_member_query_count);
 		++writes;
@@ -437,7 +437,7 @@ static int gm_config_write(struct vty *vty, int writes,
 	}
 
 	/* IF ipv6 mld last-member_query-count */
-	if (pim_ifp->gm_last_member_query_count != 0)
+	if (pim_ifp->gm_last_member_query_count != GM_DEFAULT_ROBUSTNESS_VARIABLE)
 		vty_out(vty, " ipv6 mld last-member-query-count %d\n",
 			pim_ifp->gm_last_member_query_count);
 
